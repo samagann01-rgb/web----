@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор банкомата</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Симулятор работы банкомата</h1>
+      <p class="lead">Проверка PIN-кода, снятие и внесение наличных с учётом лимитов и истории операций.</p>
+    </header>
+
+    <div class="layout">
+      <section class="atm" aria-label="Банкомат">
+        <div class="atm-top">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>SOMI BANK</span>
+          </div>
+          <div class="slot" id="cardSlot">Карта в слоте</div>
+        </div>
+
+        <div class="bezel">
+          <div class="screen" id="screen" role="region" aria-live="polite"></div>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Клавиатура банкомата"></div>
+        <p class="keypad-hint">Цифры, C — стереть, OK — подтвердить. Можно вводить с клавиатуры.</p>
+      </section>
+
+      <aside class="panel">
+        <h2>Карта</h2>
+        <dl class="facts">
+          <div><dt>Держатель</dt><dd>Айбек Т.</dd></div>
+          <div><dt>Номер</dt><dd>4400 ···· ···· 9012</dd></div>
+          <div><dt>PIN для входа</dt><dd class="pin">1234</dd></div>
+        </dl>
+
+        <h2>Лимиты</h2>
+        <ul class="limits" id="limits"></ul>
+
+        <h2>Кассета банкомата</h2>
+        <ul class="cassettes" id="cassettes"></ul>
+
+        <button type="button" class="reset" id="resetDemo">Сбросить симуляцию</button>
+        <p class="note">Суточные лимиты, баланс, кассета и история сохраняются в браузере и обновляются в полночь.</p>
+      </aside>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
